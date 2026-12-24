@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSE — ICLR 2027 | Agentic 3D Scene Authoring</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fda'/%3E%3Cpath d='M16 46V18h7.5l8.5 15.5L40.5 18H48v28h-6.5V29.5L34 42.5h-4L22.5 29.5V46H16z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <meta name="description" content="MUSE (ICLR 2027): Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction. Verified construction, preservation-aware editing, and AuthorBench.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MUSE (ICLR 2027): Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction">
+  <meta property="og:description" content="Accepted at ICLR 2027. A memory-grounded multi-agent framework for verified 3D indoor scene construction and preservation-aware editing. 80.7% construction All-Goal, 76.7% editing All-Goal, 99.9% preservation.">
+  <meta property="og:image" content="https://xujay11111.github.io/muse_githubio/static/video/muse_demo_poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MUSE — ICLR 2027 | Agentic 3D Scene Authoring">
+  <meta name="twitter:description" content="Accepted at ICLR 2027. Memory-grounded multi-agent 3D scene authoring achieving 80.7% construction All-Goal, 76.7% editing All-Goal, and 99.9% preservation on AuthorBench.">
+  <meta name="twitter:image" content="https://xujay11111.github.io/muse_githubio/static/video/muse_demo_poster.jpg">
+  <link rel="preload" as="image" href="static/figures/hero-scenes-v2.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="demo.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top">MUSE</a>
+      <div class="nav-links">
+        <a href="#video">Video</a>
+        <a href="#demo">Demo</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#benchmark">AuthorBench</a>
+        <a href="#results">Results</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="studio-hero" id="top">
+    <div class="studio-hero-inner">
+      <section class="hero-copy" aria-labelledby="paper-title">
+        <p class="venue">ICLR 2027</p>
+        <h1 id="paper-title">MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction</h1>
+        <p class="hero-summary">
+          A memory-grounded multi-agent framework unifying verified 3D scene construction and
+          preservation-aware local editing over explicit requirement state.
+        </p>
+
+        <div class="authors">
+          <span>Ruijie Xu<sup>1,*</sup></span>
+          <span>Xinnan Zhu<sup>1,*</sup></span>
+          <span>Jiayu Ying<sup>1</sup></span>
+          <span>Daoguo Dong<sup>2</sup></span>
+          <span>Yuzhou Ji<sup>3</sup></span>
+          <span>Xin Tan<sup>1,#</sup></span>
+        </div>
+
+        <div class="affiliations">
+          <span><sup>1</sup>East China Normal University</span>
+          <span><sup>2</sup>Fudan University</span>
+          <span><sup>3</sup>Shanghai Jiao Tong University</span>
+        </div>
+        <div class="author-notes">
+          <span>* Equal contribution</span>
+          <span># Corresponding author</span>
+        </div>
+
+        <div class="actions">
+          <a class="button primary" href="https://arxiv.org/abs/2606.14168" target="_blank" rel="noopener noreferrer">Paper PDF</a>
+          <a class="button" href="https://github.com/xujay11111/MUSE" target="_blank" rel="noopener noreferrer">Code</a>
+          <a class="button" href="https://github.com/xujay11111/MUSE#benchmarks" target="_blank" rel="noopener noreferrer">AuthorBench</a>
+          <a class="button" href="https://huggingface.co/datasets/jay332821/MUSE-AuthorBench" target="_blank" rel="noopener noreferrer">Dataset (HF)</a>
+          <a class="button" href="#citation">BibTeX</a>
+        </div>
+
+        <div class="hero-highlights">
+          <span><strong>80.7%</strong> Build All-Goal</span>
+          <span><strong>76.7%</strong> Edit All-Goal</span>
+          <span><strong>99.9%</strong> Preservation</span>
+          <span><strong>145 / 240</strong> Build / Edit Tasks</span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <section class="film-section" id="video" aria-labelledby="video-heading">
+    <div class="film-inner">
+      <div class="film-heading">
+        <div>
+          <p class="demo-eyebrow">MUSE IN ACTION</p>
+          <h2 id="video-heading">From words to spaces.</h2>
+        </div>
+        <p>80 seconds (1:20) of memory-grounded scene construction, conflict repair, and preservation-aware editing.</p>
+      </div>
+      <video class="demo-film" controls playsinline preload="none" poster="static/video/muse_demo_poster.jpg" aria-label="MUSE scene creation and editing demonstration">
+        <source src="static/video/muse_demo_1080p.mp4" type="video/mp4">
+        Your browser does not support embedded video. <a href="static/video/muse_demo_1080p.mp4">Download the video</a>.
+      </video>
+      <div class="film-chapters" role="group" aria-label="Video chapters">
+        <button type="button" class="chapter-pill" data-video-chapter="8" aria-pressed="false">
+          <span class="chapter-time">0:08</span>
+          <span class="chapter-label">Dense Real Scenes</span>
+        </button>
+        <button type="button" class="chapter-pill" data-video-chapter="26" aria-pressed="false">
+          <span class="chapter-time">0:26</span>
+          <span class="chapter-label">Conflict &amp; Repair</span>
+        </button>
+        <button type="button" class="chapter-pill" data-video-chapter="46" aria-pressed="false">
+          <span class="chapter-time">0:46</span>
+          <span class="chapter-label">5-Round Chain</span>
+        </button>
+        <button type="button" class="chapter-pill" data-video-chapter="66" aria-pressed="false">
+          <span class="chapter-time">1:06</span>
+          <span class="chapter-label">Final Results</span>
+        </button>
+      </div>
+      <div class="film-footer">
+        <span>1:20 · 1080p · 30 fps · Interactive sound design</span>
+        <a href="static/video/muse_demo_1080p.mp4" download>Download MP4 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+    <div class="demo-section-inner">
+      <div class="demo-intro">
+        <div>
+          <p class="demo-eyebrow">INTERACTIVE STUDIO SHOWCASE</p>
+          <h2 id="demo-heading">One instruction. Verified state.</h2>
+        </div>
+        <p>Explore curated 3D authoring sequences across dense rooms, conflict-and-repair loops, 5-round chains, and atomic edits. Send an instruction to inspect geometry diffs and verifier traces.</p>
+      </div>
+
+      <div class="demo-console">
+        <aside class="case-rail" aria-label="Choose an example">
+          <div class="rail-heading">
+            <span>Explore examples</span>
+            <span data-demo-case-count>Loading…</span>
+          </div>
+          <div class="case-filter-row" data-demo-case-filters role="group" aria-label="Filter examples by category"></div>
+          <select class="case-select" data-demo-case-select aria-label="Select example"></select>
+          <div class="case-list" data-demo-case-list></div>
+        </aside>
+
+        <div class="demo-workspace">
+          <div class="workspace-header">
+            <div>
+              <p class="workspace-kicker" data-demo-meta></p>
+              <h3 data-demo-title></h3>
+              <p class="workspace-summary" data-demo-summary></p>
+            </div>
+            <div class="workspace-header-actions">
+              <button type="button" class="viewer-button compact-copy-link" data-demo-copy-link>Copy link</button>
+              <span class="demo-step-count" data-demo-step-count></span>
+            </div>
+          </div>
+
+          <div class="viewer-surface" data-demo-surface>
+            <div class="media-toolbar">
+              <div class="tab-row" data-demo-view-tabs role="tablist" aria-label="Scene view"></div>
+              <div class="viewer-actions">
+                <button type="button" class="viewer-button viewer-toggle" data-demo-highlight-toggle aria-pressed="true">Highlight changes</button>
+                <button type="button" class="viewer-button" data-demo-focus disabled>Focus edit</button>
+                <button type="button" class="viewer-button" data-demo-top-3d>Top 3D</button>
+                <button type="button" class="viewer-button" data-demo-reset>Reset view</button>
+                <button type="button" class="viewer-button" data-demo-fullscreen>Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="demo-media" data-demo-image-wrap hidden>
+              <div class="before-after">
+                <img class="compare-image compare-before" data-demo-before-image alt="">
+                <div class="compare-after" data-demo-after-clip>
+                  <img class="compare-image" data-demo-after-image alt="">
+                </div>
+                <div class="compare-divider" data-demo-compare-divider aria-hidden="true"><span>↔</span></div>
+                <div class="compare-labels">
+                  <span data-demo-before-label>Before</span>
+                  <span data-demo-after-label>After</span>
+                </div>
+                <input class="compare-range" type="range" min="0" max="100" value="50" data-demo-compare-range aria-label="Before and after comparison">
+              </div>
+            </div>
+
+            <div class="demo-model" data-demo-model-wrap>
+              <div class="model-canvas" data-demo-model></div>
+              <div class="model-overlay" data-demo-model-overlay data-state="idle">
+                <div class="model-status-row">
+                  <span data-demo-model-status>Loading 3D scene…</span>
+                  <strong data-demo-model-progress-text></strong>
+                </div>
+                <div class="model-progress" role="progressbar" aria-label="Scene loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-demo-model-progress>
+                  <span data-demo-model-progress-bar></span>
+                </div>
+                <p class="model-hint" data-demo-model-hint>Drag to orbit · scroll to zoom</p>
+              </div>
+            </div>
+
+            <p class="viewer-feedback" data-demo-feedback role="status"></p>
+          </div>
+
+          <div class="edit-story" aria-live="polite">
+            <span class="edit-story-label" data-demo-stage-label></span>
+            <p data-demo-instruction></p>
+          </div>
+
+          <form class="edit-composer" data-demo-composer>
+            <label for="edit-command">Instruction step <span data-demo-command-step></span></label>
+            <textarea id="edit-command" data-demo-command readonly rows="2" aria-describedby="command-hint"></textarea>
+            <div class="composer-footer">
+              <span id="command-hint">Send the instruction to advance the scene and highlight modified objects.</span>
+              <button type="submit" class="button primary" data-demo-send>Send instruction <span aria-hidden="true">↑</span></button>
+            </div>
+            <p class="command-status" data-demo-command-status role="status"></p>
+          </form>
+
+          <div class="sequence-controls">
+            <button type="button" class="viewer-button" data-demo-previous>Previous</button>
+            <div class="stage-filmstrip" data-demo-stage-filmstrip aria-label="Sequence stages"></div>
+            <button type="button" class="viewer-button" data-demo-replay>Replay edit</button>
+            <button type="button" class="viewer-button" data-demo-play>Play all</button>
+          </div>
+
+          <details class="memory-trace-panel" open>
+            <summary class="memory-trace-summary">
+              <span class="memory-trace-title">Memory &amp; Verifier Trace</span>
+              <span class="trace-status-badge" data-demo-trace-status data-status="verified">Verified</span>
+            </summary>
+            <div class="memory-trace-body">
+              <p class="trace-diagnostic" data-demo-trace-diagnostic></p>
+              <div class="trace-columns">
+                <div class="trace-block">
+                  <span class="trace-block-label">Inspector Goal Checks</span>
+                  <div class="trace-goals" data-demo-trace-goals></div>
+                </div>
+                <div class="trace-block">
+                  <span class="trace-block-label">Protected Objects (P<sub>&tau;</sub> / P<sub>&tau;</sub><sup>T</sup>)</span>
+                  <div class="pill-row" data-demo-trace-protected></div>
+                </div>
+              </div>
+              <div class="trace-req-grid">
+                <div class="trace-req-col">
+                  <strong>Preserve</strong>
+                  <div class="pill-row" data-demo-preserve></div>
+                </div>
+                <div class="trace-req-col">
+                  <strong>Expected</strong>
+                  <div class="pill-row" data-demo-expected></div>
+                </div>
+                <div class="trace-req-col">
+                  <strong>Absent</strong>
+                  <div class="pill-row" data-demo-absent></div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="instruction-details">
+            <summary>Full instruction prompt</summary>
+            <p data-demo-prompt></p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <section class="section" id="abstract">
+      <div class="container narrow">
+        <h2>Abstract</h2>
+        <p>
+          Text-driven 3D scene generation is a promising technique for digital content creation,
+          embodied AI simulation, and interactive design, yet practical workflows often require
+          refining, extending, or correcting existing scenes while preserving non-target content.
+          Existing methods can produce realistic and structurally plausible scenes, but they
+          generally lack editability with requirement-level state tracking, so part-level failures
+          often lead to full-scene regeneration or manual intervention. To tackle this challenge,
+          we formulate controllable 3D scene authoring as incremental requirement satisfaction,
+          unifying construction and editing. In this paper, we present <strong>MUSE</strong>, a
+          memory-grounded multi-agent framework in which an Architect compiles instructions into
+          structured requirements, a Sculptor executes local scene operations, and an Inspector
+          verifies each step while updating Working, Scene, and Skill Memory.
+        </p>
+        <p>
+          To evaluate requirement-level controllability and preservation-aware editing, we
+          introduce AuthorBench, offering 145 constrained construction cases and a 1,584-case
+          preservation-aware editing pool paired with external structured checks. Against the
+          strongest baseline with the same backend model, <strong>MUSE</strong> improves construction
+          All-Goal success from 37.9% to 80.7% (from 80.0% to 87.6% without surface checks) and
+          surface-constraint fulfillment from 35.0% to 93.3%; on a stratified 240-case editing
+          split, <strong>MUSE</strong> achieves 76.7% All-Goal success, 99.9% preservation rate,
+          and only 0.6% unintended change rate. Beyond automated metrics, human evaluations on
+          compared local-editing baselines support stronger alignment with user intent, and
+          downstream navigation-proxy tests indicate stronger spatial stability. Combined with
+          ablations validating our memory designs, these results establish MUSE as an effective
+          framework for controllable 3D scene authoring.
+        </p>
+      </div>
+    </section>
+
+    <section class="section alt" id="method">
+      <div class="wide">
+        <h2>Method</h2>
+        <p class="section-lead">
+          MUSE formulates scene creation and editing as closed-loop incremental requirement
+          satisfaction, where each memory layer is updated deterministically by code rather than
+          left to free-form planner history.
+        </p>
+        <figure class="figure-block">
+          <img src="static/figures/pipeline.webp" alt="MUSE pipeline overview showing Architect, Sculptor, Inspector, and three memory layers" loading="lazy">
+          <figcaption>
+            The Architect compiles instructions into a structured requirement program, the Sculptor
+            executes local scene operations while guarding anchors, preserved content, and stable
+            regions, and the Inspector verifies progress while updating Working and Scene Memory.
+          </figcaption>
+        </figure>
+
+        <div class="memory-arch-grid">
+          <article class="memory-arch-card">
+            <h3>Working Memory (W<sub>&tau;</sub>)</h3>
+            <p>
+              Records requirement status with deterministic checks taking precedence for geometric
+              and counting constraints, selects the next focus, triggers re-verification on changed
+              objects, and rebuilds protection sets per instruction (<em>P<sub>&tau;</sub></em> from
+              anchors &amp; preservation requirements; <em>P<sub>&tau;</sub><sup>T</sup></em> from
+              stable regions &amp; preservation requirements).
+            </p>
+          </article>
+          <article class="memory-arch-card">
+            <h3>Scene Memory</h3>
+            <p>
+              Updated after every execution and verification step to carry persistent object
+              identities, support surfaces, wall segments, and functional groups across multi-turn
+              edits without overwriting non-target regions.
+            </p>
+          </article>
+          <article class="memory-arch-card">
+            <h3>Skill Memory</h3>
+            <p>
+              Fixed at test time to supply structured decomposition and role-binding cues so the
+              Sculptor targets the right object bindings and spatial frames during local edits.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benchmark">
+      <div class="wide">
+        <h2>AuthorBench</h2>
+        <p class="section-lead">
+          AuthorBench evaluates requirement-level scene authoring across construction and
+          preservation-aware editing using deterministic external checks rather than internal model
+          state.
+        </p>
+        <div class="split">
+          <figure class="figure-block compact">
+            <img src="static/figures/benchmark.webp" alt="AuthorBench benchmark overview" loading="lazy">
+          </figure>
+          <div class="metric-grid">
+            <div class="metric">
+              <span class="metric-value">145</span>
+              <span class="metric-label">construction cases</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">1,584</span>
+              <span class="metric-label">editing pool cases</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">240</span>
+              <span class="metric-label">stratified editing split</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">720</span>
+              <span class="metric-label">preservation checks</span>
+            </div>
+          </div>
+        </div>
+        <p class="benchmark-provenance">
+          Tasks were written from room-specific functional templates across bedroom, living room,
+          dining room, study, kitchen, and office settings, compiled into typed checks, and reviewed
+          independently by two annotators with interior-design training. The 240 editing cases start
+          from 47 Edit-As-Act and 193 artist-arranged Imaginarium scenes, scored with AABB-filtered
+          Trimesh/FCL collision checks.
+        </p>
+      </div>
+    </section>
+
+    <section class="section alt" id="results">
+      <div class="wide">
+        <h2>Results</h2>
+        <p class="section-lead">
+          MUSE raises completion on constrained construction and multi-step editing while preserving
+          non-target scene content at a fraction of general-purpose agent token cost.
+        </p>
+
+        <div class="result-grid">
+          <article class="result-card">
+            <h3>Construction All-Goal</h3>
+            <p class="big-number">80.7%</p>
+            <p>vs. 37.9% for the strongest same-backend baseline (87.6% vs. 80.0% without surface checks; 96.6% Easy-to-Complex retention).</p>
+          </article>
+          <article class="result-card">
+            <h3>Surface Constraints</h3>
+            <p class="big-number">93.3%</p>
+            <p>Surface fulfillment vs. 35.0% for LayoutGPT and 86.0% for the history-only control.</p>
+          </article>
+          <article class="result-card">
+            <h3>Editing All-Goal</h3>
+            <p class="big-number">76.7%</p>
+            <p>All-Goal success (81.2% Macro-GF) on the stratified 240-case editing split.</p>
+          </article>
+          <article class="result-card">
+            <h3>Editing Locality</h3>
+            <p class="big-number">99.9%</p>
+            <p>Preservation rate with only 0.6% unintended change rate (OOB 0.1, Col. 0.3).</p>
+          </article>
+        </div>
+
+        <div class="results-showcase">
+          <div class="results-tablist" data-results-tablist role="tablist" aria-label="Evaluation result tables">
+            <button type="button" class="results-tab" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true">Main Benchmarks</button>
+            <button type="button" class="results-tab" role="tab" id="tab-seq" aria-controls="panel-seq" aria-selected="false" tabindex="-1">5-Round Sequential</button>
+            <button type="button" class="results-tab" role="tab" id="tab-agent" aria-controls="panel-agent" aria-selected="false" tabindex="-1">General-Purpose Agent</button>
+            <button type="button" class="results-tab" role="tab" id="tab-judge" aria-controls="panel-judge" aria-selected="false" tabindex="-1">Human &amp; Model Judge</button>
+          </div>
+
+          <!-- Tab 1: Main Construction & Editing Benchmarks -->
+          <div class="results-panel" id="panel-main" role="tabpanel" aria-labelledby="tab-main">
+            <div class="paper-table-grid">
+              <article class="paper-table-card construction-table">
+                <div class="paper-table-head">
+                  <h3>Table 1 · Main Construction Results</h3>
+                  <span class="paper-table-badge">145 AuthorBench construction cases (%) · Bold = best per column</span>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>Obj. ↑</th>
+                        <th>Rel. ↑</th>
+                        <th>Surf. ↑</th>
+                        <th>Zone ↑</th>
+                        <th>Macro ↑</th>
+                        <th>All-Goal ↑</th>
+                        <th>OOB ↓</th>
+                        <th>Col. ↓</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">LayoutGPT</th><td>98.4</td><td>83.8</td><td>35.0</td><td>79.0</td><td>74.1</td><td>37.9</td><td>1.4</td><td>2.3</td></tr>
+                      <tr><th scope="row">Holodeck</th><td>83.3</td><td>57.6</td><td>21.5</td><td>30.9</td><td>48.3</td><td>14.5</td><td><strong>0.0</strong></td><td><strong>0.0</strong></td></tr>
+                      <tr><th scope="row">LayoutVLM</th><td>98.0</td><td>69.7</td><td>22.1</td><td>59.3</td><td>62.3</td><td>26.9</td><td><strong>0.0</strong></td><td><strong>0.0</strong></td></tr>
+                      <tr><th scope="row">ReSpace</th><td>71.9</td><td>36.4</td><td>8.6</td><td>32.1</td><td>37.3</td><td>11.0</td><td>0.4</td><td>0.5</td></tr>
+                      <tr><th scope="row">SceneReVis</th><td>46.9</td><td>17.2</td><td>9.2</td><td>8.6</td><td>20.5</td><td>2.1</td><td>0.3</td><td>0.9</td></tr>
+                      <tr class="reference-row"><th scope="row">SceneSmith<sup>&dagger;</sup> (GPT-5.2)</th><td>97.1</td><td>87.9</td><td><strong>94.5</strong></td><td>75.3</td><td>88.7</td><td>75.2</td><td>0.2</td><td>0.4</td></tr>
+                      <tr class="ours-row"><th scope="row">MUSE</th><td><strong>99.6</strong></td><td><strong>96.0</strong></td><td>93.3</td><td><strong>85.2</strong></td><td><strong>93.5</strong></td><td><strong>80.7</strong></td><td><strong>0.0</strong></td><td>0.1</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="table-note">
+                  <sup>&dagger;</sup>Run with its native GPT-5.2 backend as a system-level reference.
+                  Without surface-family checks, All-Goal is 87.6% (MUSE) vs. 80.0% (LayoutGPT).
+                  The matched history-only control (MUSE tools, guards, and budget without structured
+                  planner state) reaches 88.2 Macro, 86.0% Surface GF, and 73.1% All-Goal; structured
+                  state adds +5.3 Macro and +7.6 All-Goal points.
+                </p>
+              </article>
+
+              <article class="paper-table-card editing-table">
+                <div class="paper-table-head">
+                  <h3>Table 2 · Main Editing Results</h3>
+                  <span class="paper-table-badge">240-case stratified editing split (%) · Bold = best per column</span>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>Obj. ↑</th>
+                        <th>Rel. ↑</th>
+                        <th>Surf. ↑</th>
+                        <th>Macro ↑</th>
+                        <th>All-Goal ↑</th>
+                        <th>PR ↑</th>
+                        <th>UCR ↓</th>
+                        <th>OOB ↓</th>
+                        <th>Col. ↓</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">LayoutGPT-E</th><td><strong>86.0</strong></td><td>21.1</td><td>19.3</td><td>42.2</td><td>36.2</td><td>25.1</td><td>95.7</td><td>1.8</td><td>5.2</td></tr>
+                      <tr><th scope="row">Edit-As-Act</th><td>30.6</td><td>14.1</td><td>5.0</td><td>16.6</td><td>5.4</td><td>84.9</td><td>17.8</td><td>0.2</td><td>0.5</td></tr>
+                      <tr><th scope="row">SceneReVis</th><td>33.6</td><td>28.2</td><td>4.2</td><td>22.0</td><td>10.4</td><td>92.6</td><td>5.9</td><td>0.8</td><td>2.1</td></tr>
+                      <tr><th scope="row">ReSpace-E</th><td>46.3</td><td>19.7</td><td>5.9</td><td>24.0</td><td>11.2</td><td><strong>100.0</strong></td><td>1.9</td><td>1.2</td><td>3.5</td></tr>
+                      <tr class="ours-row"><th scope="row">MUSE</th><td>79.0</td><td><strong>74.7</strong></td><td><strong>89.9</strong></td><td><strong>81.2</strong></td><td><strong>76.7</strong></td><td>99.9</td><td><strong>0.6</strong></td><td><strong>0.1</strong></td><td><strong>0.3</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tab 2: 5-Round Sequential Editing (Table 7a) -->
+          <div class="results-panel" id="panel-seq" role="tabpanel" aria-labelledby="tab-seq" hidden>
+            <article class="paper-table-card">
+              <div class="paper-table-head">
+                <h3>Table 7(a) · 5-Round Sequential Editing</h3>
+                <span class="paper-table-badge">50 chains of 5 externally scored edits (%) · Identical models, tools &amp; budgets</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Round-1 All-Goal ↑</th>
+                      <th>Round-5 All-Goal ↑</th>
+                      <th>All-round All-Goal ↑</th>
+                      <th>Chains passing 5/5 ↑</th>
+                      <th>Round-5 retention ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="ours-row"><th scope="row">Full MUSE</th><td><strong>84.0</strong> (42/50)</td><td><strong>72.0</strong> (36/50)</td><td><strong>76.8</strong> (192/250)</td><td><strong>44.0</strong> (22/50)</td><td><strong>96.0</strong></td></tr>
+                    <tr><th scope="row">History-only</th><td>80.0 (40/50)</td><td>62.0 (31/50)</td><td>69.6 (174/250)</td><td>30.0 (15/50)</td><td>92.0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">
+                Both variants start from identical construction scenes and share models, tools, Scene
+                Memory, execution protection, and budgets. Full MUSE declines more slowly from round 1
+                to round 5 (12.0 vs. 18.0 points), completes all five edits in 22 vs. 15 chains, and
+                achieves 90.0% vs. 84.0% round-5 historical satisfaction.
+              </p>
+            </article>
+          </div>
+
+          <!-- Tab 3: General-Purpose Agent Comparison (Table 7b) -->
+          <div class="results-panel" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
+            <article class="paper-table-card">
+              <div class="paper-table-head">
+                <h3>Table 7(b) · General-Purpose Agent Comparison</h3>
+                <span class="paper-table-badge">40 construction / 80 editing tasks · Astra + Codex (gpt-6-astra)</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Build All-Goal (%) ↑</th>
+                      <th>Edit Macro (%) ↑</th>
+                      <th>Edit All-Goal (%) ↑</th>
+                      <th>Build USD ↓</th>
+                      <th>Edit USD ↓</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Astra + Codex</th><td>50.0</td><td>84.2</td><td>66.3</td><td>0.207</td><td>0.289</td></tr>
+                    <tr><th scope="row">&emsp;+ MUSE tools</th><td><strong>77.5</strong></td><td>82.1</td><td>65.0</td><td>0.625</td><td>0.711</td></tr>
+                    <tr class="ours-row"><th scope="row">MUSE</th><td><strong>77.5</strong></td><td><strong>85.3</strong></td><td><strong>81.3</strong></td><td><strong>0.020</strong></td><td><strong>0.012</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">
+                MUSE's scene tools raise Astra + Codex construction All-Goal from 50.0% to 77.5%
+                (Macro-GF 83.5% → 86.4%, vs. MUSE 92.6%), matching MUSE on build, but do not improve
+                editing All-Goal (66.3% → 65.0%, vs. MUSE 81.3%), showing requirement state and
+                protection matter most in editing. USD counts text tokens per task (MUSE measured
+                over the full benchmark).
+              </p>
+            </article>
+          </div>
+
+          <!-- Tab 4: Human & Model Judge Ratings (Table B4) -->
+          <div class="results-panel" id="panel-judge" role="tabpanel" aria-labelledby="tab-judge" hidden>
+            <article class="paper-table-card editing-table">
+              <div class="paper-table-head">
+                <h3>Table B4 · Human &amp; Model Judge Editing Ratings</h3>
+                <span class="paper-table-badge">40 human-study outputs (1–5 scale) · Human / Model (gpt-6.1-sol)</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Dimension</th>
+                      <th>Edit-As-Act</th>
+                      <th>SceneReVis</th>
+                      <th>ReSpace-E</th>
+                      <th class="col-ours">MUSE</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Instruction satisfaction (Human / Model)</th><td>2.5 / 3.2</td><td>3.2 / 3.7</td><td>3.6 / 4.1</td><td class="col-ours"><strong>4.5 / 4.7</strong></td></tr>
+                    <tr><th scope="row">Preservation (Human / Model)</th><td>4.1 / 4.2</td><td>3.5 / 3.2</td><td>3.8 / 3.6</td><td class="col-ours"><strong>4.8 / 4.7</strong></td></tr>
+                    <tr><th scope="row">Physical plausibility (Human / Model)</th><td>4.3 / 4.1</td><td>3.8 / 3.4</td><td>3.5 / 2.9</td><td class="col-ours"><strong>4.6 / 4.5</strong></td></tr>
+                    <tr><th scope="row">Functionality (Model)</th><td>3.8</td><td><strong>4.5</strong></td><td>3.7</td><td class="col-ours"><strong>4.5</strong></td></tr>
+                    <tr><th scope="row">Layout suitability (Model)</th><td>4.0</td><td>3.4</td><td>3.7</td><td class="col-ours"><strong>4.7</strong></td></tr>
+                    <tr><th scope="row">Aesthetic coherence (Model)</th><td>4.1</td><td>3.9</td><td>3.6</td><td class="col-ours"><strong>4.6</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">
+                Evaluated on the 40 outputs in the human-study pool (10 randomly sampled editing
+                cases per method) from the instruction and initial/final renderings only, without
+                AuthorBench checks. Human and model ratings (five ratings each with gpt-6.1-sol) rank
+                all four methods identically on every shared dimension.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <figure class="figure-block tradeoff-figure">
+          <img src="static/figures/editing-tradeoff.webp" alt="Completion-locality trade-off plot comparing MUSE against editing baselines" loading="lazy">
+          <figcaption>
+            MUSE occupies the ideal upper-left region of high Macro fulfillment (81.2%) and
+            near-zero unintended changes (0.6% UCR).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="wide">
+        <h2>Qualitative Comparisons</h2>
+        <p class="section-lead">
+          MUSE produces organized layouts in construction and performs precise local edits
+          without rewriting protected scene context. Click any figure to zoom.
+        </p>
+
+        <figure class="figure-block">
+          <img src="static/figures/qualitative-main.webp" alt="Main qualitative construction and editing comparison" loading="lazy">
+          <figcaption>Main qualitative comparisons showing MUSE's ability to construct organized layouts and perform precise preservation-aware edits.</figcaption>
+        </figure>
+
+        <figure class="figure-block">
+          <img src="static/figures/qualitative-construction.webp" alt="Additional construction examples" loading="lazy">
+          <figcaption>Additional construction comparisons under multi-object spatial and support constraints.</figcaption>
+        </figure>
+
+        <figure class="figure-block">
+          <img src="static/figures/qualitative-editing.webp" alt="Preservation-aware editing comparison on a dense office scene" loading="lazy">
+          <figcaption>Preservation-aware editing comparison on a dense office scene with coupled removal, replacement, and insertion.</figcaption>
+        </figure>
+
+        <details class="diagnostics-card">
+          <summary>
+            <span>Failure Modes &amp; Diagnostics (Appendix D.2 / D.3)</span>
+            <span class="diagnostics-summary-right">Expand summary ▾</span>
+          </summary>
+          <div class="diagnostics-body">
+            <article class="diagnostic-item">
+              <h4>Scale &amp; Rotate Precision</h4>
+              <p>
+                Fine-grained transform edits remain the hardest atomic categories
+                (<strong>scale 48.8%</strong> and <strong>rotate 63.2%</strong>), primarily due to
+                tight geometric tolerance bands and subtle <code>face_object</code> orientation
+                discrepancies on asymmetric assets.
+              </p>
+            </article>
+            <article class="diagnostic-item">
+              <h4>Reference-Frame Convention</h4>
+              <p>
+                Object-relative relations (left, right, front, behind) follow the reference object's
+                local horizontal orientation, while wall/room relations use room coordinates.
+                Execution, internal verification, and external scoring agreed on all 16/16 frame
+                diagnostic checks; viewer-relative phrasing defaults to the object-relative frame.
+              </p>
+            </article>
+            <article class="diagnostic-item">
+              <h4>Ambiguous Target Matching</h4>
+              <p>
+                In an 8-case diagnostic, default Scene/Working Memory matching selected the intended
+                object in 6/8 cases (2/2 appearance, 2/2 supported roles, 2/4 general spatial
+                descriptions). Supplying the exact target ID raised execution to 8/8, highlighting
+                ambiguity detection and clarification prompts as a clear next step.
+              </p>
+            </article>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section alt" id="quickstart" aria-labelledby="quickstart-heading">
+      <div class="wide">
+        <p class="section-eyebrow">OPEN-SOURCE RELEASE</p>
+        <h2 id="quickstart-heading">MUSE Studio &amp; Quick Start</h2>
+        <p class="section-lead">
+          Launch the interactive authoring workbench, run an offline smoke test in seconds, or score
+          predictions with the standalone AuthorBench evaluator.
+        </p>
+
+        <div class="studio-showcase-card">
+          <div class="studio-frame">
+            <div class="studio-frame-bar" aria-hidden="true">
+              <span class="studio-dot"></span>
+              <span class="studio-dot"></span>
+              <span class="studio-dot"></span>
+              <span class="studio-url">http://127.0.0.1:8012 · MUSE Studio</span>
+            </div>
+            <figure class="figure-block studio-figure">
+              <img src="static/figures/muse-studio-live.webp" alt="MUSE Studio interactive authoring workbench with live 3D scene viewport and Working Memory inspector" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="studio-showcase-copy">
+            <span class="studio-kicker">Interactive Workbench</span>
+            <h3>MUSE Studio — Interactive Authoring Workbench</h3>
+            <p>
+              Author, edit, and verify 3D indoor scenes locally inside a unified browser workspace.
+              Step through multi-turn instructions, inspect live Working and Scene Memory updates,
+              and replay traces offline or connect any OpenAI-compatible model endpoint.
+            </p>
+            <ul class="studio-features">
+              <li>Multi-turn interactive editing</li>
+              <li>Live Working &amp; Scene Memory inspector</li>
+              <li>Offline replay &amp; OpenAI-compatible API</li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="button primary" href="https://github.com/xujay11111/MUSE" target="_blank" rel="noopener noreferrer">Explore on GitHub</a>
+              <a class="button" href="https://huggingface.co/datasets/jay332821/MUSE-AuthorBench" target="_blank" rel="noopener noreferrer">Dataset (HuggingFace)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="quickstart-grid">
+          <article class="quickstart-card">
+            <div class="quickstart-card-head">
+              <div>
+                <span class="quickstart-step">01</span>
+                <h3>Offline Smoke Test</h3>
+              </div>
+              <button type="button" class="quickstart-copy" data-copy-target="cmd-smoke">Copy</button>
+            </div>
+            <pre class="quickstart-code" id="cmd-smoke"><code>git clone https://github.com/xujay11111/MUSE.git &amp;&amp; cd MUSE
+pip install -r requirements.txt
+python scripts/test_viga_closed_loop.py --use-mock --max-turns 4</code></pre>
+          </article>
+
+          <article class="quickstart-card">
+            <div class="quickstart-card-head">
+              <div>
+                <span class="quickstart-step">02</span>
+                <h3>Launch MUSE Studio</h3>
+              </div>
+              <button type="button" class="quickstart-copy" data-copy-target="cmd-studio">Copy</button>
+            </div>
+            <pre class="quickstart-code" id="cmd-studio"><code>python studio/server.py --mock --port 8012
+# Open http://127.0.0.1:8012</code></pre>
+          </article>
+
+          <article class="quickstart-card">
+            <div class="quickstart-card-head">
+              <div>
+                <span class="quickstart-step">03</span>
+                <h3>AuthorBench Evaluation</h3>
+              </div>
+              <button type="button" class="quickstart-copy" data-copy-target="cmd-eval">Copy</button>
+            </div>
+            <pre class="quickstart-code" id="cmd-eval"><code>python scripts/score_authorbench.py \
+  --benchmark benchmarks/split_prompts/authorbench_eval.json \
+  --pred-dir &lt;outputs_dir&gt;</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="container narrow">
+        <h2>Citation</h2>
+        <pre class="bibtex" id="bibtex">@inproceedings{xu2027muse,
+  title={MUSE: Agentic 3D Scene Authoring via Memory-Grounded Incremental Requirement Satisfaction},
+  author={Ruijie Xu and Xinnan Zhu and Jiayu Ying and Daoguo Dong and Yuzhou Ji and Xin Tan},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://arxiv.org/abs/2606.14168}
+}</pre>
+        <button class="copy-button" type="button" id="copyBibtex">Copy BibTeX</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>MUSE · Agentic 3D Scene Authoring</p>
+    </div>
+  </footer>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./static/vendor/three/build/three.module.js",
+        "three/addons/": "./static/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="static/demo-cases.js?v=1"></script>
+  <script type="module" src="static/demo-viewer.js?v=1"></script>
+  <script src="static/animations.js?v=1"></script>
+</body>
+</html>
